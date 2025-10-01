@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="redux.css" />
+    <title>Redux Core Demo</title>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Counter App with Redux Core</h1>
+      <div id="counter-display">0</div>
+      <div class="button-group">
+        <button id="decrease-btn">Decrease</button>
+        <button id="reset-btn">Reset</button>
+        <button id="increase-btn">Increase</button>
+        <button id="remove-listener-btn">Remove Listener</button>
+      </div>
+      <p class="message" id="status-message"></p>
+    </div>
+
+    <script type="module" src="./redux.js"></script>
+    <script type="module">
+      import { createStore } from "./redux.js";
+
+      // Reducer function
+      function counterReducer(state = 0, action) {
+        switch (action.type) {
+          case "INCREASE":
+            return state + 1;
+          case "DECREASE":
+            return state - 1;
+          case "RESET":
+            return 0;
+          default:
+            return state;
+        }
+      }
+
+      // Create store
+      const store = createStore(counterReducer);
+
+      // Get elements
+      const counterDisplay = document.getElementById("counter-display");
+      const increaseBtn = document.getElementById("increase-btn");
+      const decreaseBtn = document.getElementById("decrease-btn");
+      const resetBtn = document.getElementById("reset-btn");
+      const removeListenerBtn = document.getElementById("remove-listener-btn");
+      const statusMessage = document.getElementById("status-message");
+
+      let unsubscribeFromStore;
+
+      // Function to update UI
+      const updateUI = () => {
+        const state = store.getState();
+        counterDisplay.textContent = state;
+        console.log("UI Updated. Current State:", state);
+        statusMessage.textContent = "UI is updating.";
+      };
+
+      // Subscribe to store changes initially
+      unsubscribeFromStore = store.subscribe(updateUI);
+      console.log("Initial subscription established.");
+
+      // Initial UI update
+      updateUI();
+
+      // Event listeners for buttons
+      increaseBtn.addEventListener("click", () => {
+        store.dispatch({ type: "INCREASE" });
+        console.log(
+          "Dispatched: INCREASE. State after dispatch:",
+          store.getState()
+        );
+      });
+
+      decreaseBtn.addEventListener("click", () => {
+        store.dispatch({ type: "DECREASE" });
+        console.log(
+          "Dispatched: DECREASE. State after dispatch:",
+          store.getState()
+        );
+      });
+
+      resetBtn.addEventListener("click", () => {
+        store.dispatch({ type: "RESET" });
+        console.log(
+          "Dispatched: RESET. State after dispatch:",
+          store.getState()
+        );
+      });
+
+      removeListenerBtn.addEventListener("click", () => {
+        if (unsubscribeFromStore) {
+          unsubscribeFromStore();
+          unsubscribeFromStore = null;
+          statusMessage.textContent =
+            "Listener removed. UI will no longer update automatically. Check console for state changes.";
+          removeListenerBtn.disabled = true;
+          console.log(
+            "Listener removed. UI will no longer update automatically."
+          );
+          increaseBtn.disabled = true;
+          decreaseBtn.disabled = true;
+          resetBtn.disabled = true;
+          statusMessage.classList.add("error");
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+.taskItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  margin-bottom: 10px;
+  background-color: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  .taskTitle {
+    flex-grow: 1;
+    font-size: 1.1em;
+    color: #333;
+    text-align: left;
+    margin-right: 15px;
+    word-break: break-word;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+
+    .button {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9em;
+      transition: background-color 0.3s ease, transform 0.1s ease;
+      white-space: nowrap;
+
+      &:hover:not(:disabled) {
+        transform: translateY(-1px);
+      }
+
+      &:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+    }
+
+    .editButton {
+      background-color: #28a745;
+      color: white;
+
+      &:hover:not(:disabled) {
+        background-color: #218838;
+      }
+    }
+
+    .deleteButton {
+      background-color: #dc3545;
+      color: white;
+
+      &:hover:not(:disabled) {
+        background-color: #c82333;
+      }
+    }
+
+    .confirmDeleteButton {
+      background-color: #ffc107;
+      color: #333;
+      font-weight: bold;
+
+      &:hover:not(:disabled) {
+        background-color: #e0a800;
+      }
+    }
+  }
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    align-items: flex-start;
+
+    .buttons {
+      margin-top: 10px;
+      width: 100%;
+      justify-content: space-around;
+
+      .button {
+        flex-grow: 1;
+      }
+    }
+  }
+}

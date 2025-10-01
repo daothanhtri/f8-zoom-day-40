@@ -1,0 +1,74 @@
+.taskListContainer {
+  max-width: 800px;
+  width: 100%;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  text-align: center;
+
+  h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 2em;
+  }
+
+  .actionButtons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .createTaskButton,
+  .backButton {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+    white-space: nowrap;
+
+    &:hover {
+      background-color: #0056b3;
+    }
+
+    &:disabled {
+      background-color: #cccccc;
+      cursor: not-allowed;
+    }
+  }
+
+  .backButton {
+    background-color: #6c757d;
+    &:hover {
+      background-color: #5a6268;
+    }
+  }
+
+  .message {
+    font-style: italic;
+    color: #666;
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 4px;
+  }
+
+  .errorMessage {
+    color: #dc3545;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    font-weight: bold;
+  }
+
+  .taskList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+}
